@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CBE Mock App</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #e5e7eb; display: flex; justify-content: center; min-height: 100vh; }
+  .phone { width: 100%; max-width: 420px; background: #f8fafc; min-height: 100vh; position: relative; padding-bottom: 70px; }
+  .header { background: #6b1d2a; color: white; padding: 18px 16px; text-align: center; }
+  .header h1 { font-size: 18px; }
+  .header p { font-size: 11px; opacity: 0.8; margin-top: 4px; }
+  .card { background: linear-gradient(135deg, #6b1d2a, #9b3a4d); color: white; margin: 16px; padding: 20px; border-radius: 14px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+  .card .label { font-size: 12px; opacity: 0.85; }
+  .card .amount { font-size: 28px; font-weight: bold; margin: 8px 0; }
+  .card .account { font-size: 12px; opacity: 0.8; }
+  .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0 16px; }
+  .action-btn { background: white; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 4px; font-size: 11px; color: #1e293b; cursor: pointer; text-align: center; transition: 0.2s; }
+  .action-btn:hover { background: #f1f5f9; }
+  .section-title { padding: 16px 16px 8px; font-size: 14px; font-weight: bold; color: #1e293b; }
+  .transaction { display: flex; justify-content: space-between; align-items: center; background: white; margin: 6px 16px; padding: 12px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .transaction .desc { font-size: 13px; color: #1e293b; font-weight: 500; }
+  .transaction .date { font-size: 10px; color: #94a3b8; margin-top: 3px; }
+  .transaction .amount-out { color: #dc2626; font-weight: bold; }
+  .transaction .amount-in { color: #16a34a; font-weight: bold; }
+  .footer { text-align: center; padding: 20px; font-size: 11px; color: #94a3b8; }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="header">
+    <h1>የኢትዮጵያ ንግድ ባንክ</h1>
+    <p>Commercial Bank of Ethiopia</p>
+  </div>
+
+  <div class="card">
+    <div class="label">የሂሳብ ቀሪ ሂሳብ</div>
+    <div class="amount" id="balance">ETB 12,450.00</div>
+    <div class="account">ሂሳብ ቁጥር: **** **** 8348</div>
+  </div>
+
+  <div class="actions">
+    <button class="action-btn" onclick="sendMoney()">💸<br>ማስተላለፍ</button>
+    <button class="action-btn" onclick="showAlert('መግለጫ')">📄<br>መግለጫ</button>
+    <button class="action-btn" onclick="showAlert('ምንዛሬ')">💱<br>ምንዛሬ</button>
+    <button class="action-btn" onclick="showAlert('አየር ጊዜ')">📱<br>አየር ጊዜ</button>
+  </div>
+
+  <div class="section-title">የቅርብ ጊዜ ግብይቶች</div>
+
+  <div class="transaction">
+    <div>
+      <div class="desc">የሞባይል አየር ጊዜ ግዢ</div>
+      <div class="date">2026-12-19 14:30</div>
+    </div>
+    <div class="amount-out">-50.00</div>
+  </div>
+
+  <div class="transaction">
+    <div>
+      <div class="desc">ከአበበ ከበደ ገንዘብ ተቀብሏል</div>
+      <div class="date">2026-12-18 09:15</div>
+    </div>
+    <div class="amount-in">+2,000.00</div>
+  </div>
+
+  <div class="transaction">
+    <div>
+      <div class="desc">የኤሌክትሪክ ክፍያ</div>
+      <div class="date">2026-12-17 18:00</div>
+    </div>
+    <div class="amount-out">-320.00</div>
+  </div>
+
+  <div class="transaction">
+    <div>
+      <div class="desc">የሱቅ ክፍያ</div>
+      <div class="date">2026-12-16 12:45</div>
+    </div>
+    <div class="amount-out">-1,150.00</div>
+  </div>
+
+  <div class="footer">
+    ይህ ለመዝናኛ የሚሆን አስመሳይ ነው<br>እውነተኛ የባንክ አፕ አይደለም
+  </div>
+</div>
+
+<script>
+let balance = 12450.00;
+
+function showAlert(action) {
+  alert(action + " — ይህ ለመዝናኛ የሚሆን አስመሳይ ነው።");
+}
+
+function sendMoney() {
+  let amount = prompt("የምትልከውን መጠን አስገባ (ETB):");
+  if (amount && !isNaN(amount)) {
+    amount = parseFloat(amount);
+    if (amount > 0 && amount <= balance) {
+      balance -= amount;
+      document.getElementById("balance").textContent = "ETB " + balance.toFixed(2);
+      alert("ETB " + amount + " በተሳካ ሁኔታ ተልኳል! (አስመሳይ)");
+    } else {
+      alert("በቂ ገንዘብ የለም ወይም የተሳሳተ መጠን።");
+    }
+  }
+}
+</script>
+</body>
+</html>
